@@ -1,0 +1,20 @@
+<h2>Consumer Dashboard</h2>
+
+
+<input type="text" placeholder="Search items" (input)="action('search_typing')" />
+
+
+<div class="product" (mouseover)="action('hover_product')">
+Hover on Product
+</div>
+
+
+<div class="scroll-box" (scroll)="action('scroll_consumer_section')">
+<p>Scrollable content...<br>1. Item One<br>2. Item Two<br>3. Item Three<br>4. Item Four<br>5. Item Five</p>
+</div>
+
+
+<button (click)="action('add_to_cart')">Add to Cart</button>
+<button (click)="action('wishlist')">Add to Wishlist</button>
+<button (click)="action('share_product')">Share</button>
+<button routerLink="/">Logout</button>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Marketing App Demo</title>
+
+  <!-- Google Analytics -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-CS0FD3TQ0D"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CS0FD3TQ0D');
+  </script> -->
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      background: #007bff;
+      padding: 15px;
+      text-align: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .nav button {
+      border: none;
+      background: none;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 15px;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .btn {
+      background: #007bff;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .btn-like { background: #ff4d4d; }
+    .btn-share { background: #28a745; }
+    .btn-darkmode { background: #333; }
+
+    #search {
+      width: 90%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    /* Dark mode */
+    .dark {
+      background: #222;
+      color: white;
+    }
+    .dark .card {
+      background: #333;
+      color: white;
+    }
+    .dark .nav {
+      background: #444;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">Marketing App Demo</div>
+
+  <div class="nav">
+    <button onclick="navigate('Home')">Home</button>
+    <button onclick="navigate('Explore')">Explore</button>
+    <button onclick="navigate('Profile')">Profile</button>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="container">
+    <input type="text" id="search" placeholder="Search..." oninput="searchEvent()">
+
+    <!-- POST 1 -->
+    <div class="card">
+      <h3>Product Launch 🎉</h3>
+      <p>New marketing product launched!</p>
+      <button class="btn" onclick="viewPost('Product Launch')">View</button>
+      <button class="btn btn-like" onclick="likePost('Product Launch')">Like ❤️</button>
+      <button class="btn btn-share" onclick="sharePost('Product Launch')">Share 🔗</button>
+    </div>
+
+    <!-- POST 2 -->
+    <div class="card">
+      <h3>Ad Campaign 📢</h3>
+      <p>Check out our new ad campaign strategy.</p>
+      <button class="btn" onclick="viewPost('Ad Campaign')">View</button>
+      <button class="btn btn-like" onclick="likePost('Ad Campaign')">Like ❤️</button>
+      <button class="btn btn-share" onclick="sharePost('Ad Campaign')">Share 🔗</button>
+    </div>
+
+    <!-- POST 3 -->
+    <div class="card">
+      <h3>Social Media Tips 📱</h3>
+      <p>Improve engagement using simple tricks.</p>
+      <button class="btn" onclick="viewPost('Social Media Tips')">View</button>
+      <button class="btn btn-like" onclick="likePost('Social Media Tips')">Like ❤️</button>
+      <button class="btn btn-share" onclick="sharePost('Social Media Tips')">Share 🔗</button>
+    </div>
+
+    <button class="btn btn-darkmode" onclick="toggleDarkMode()">Dark Mode</button>
+  </div>
+
+  <script>
+    // Navigation
+    function navigate(page) {
+      gtag("event", "navigate_page", {
+        event_category: "navigation",
+        event_label: page
+      });
+      alert("Navigated to: " + page);
+    }
+
+    // Login
+    function login() {
+      gtag("event", "login_attempt", {
+        event_category: "auth",
+        event_label: "Login Button Clicked"
+      });
+      alert("Login clicked");
+    }
+
+    // Search bar
+    function searchEvent() {
+      gtag("event", "search_used", {
+        event_category: "search",
+        event_label: document.getElementById("search").value
+      });
+    }
+
+    // Post Actions
+    function viewPost(name) {
+      gtag("event", "view_post", {
+        event_category: "post",
+        event_label: name
+      });
+      alert("Viewed: " + name);
+    }
+
+    function likePost(name) {
+      gtag("event", "like_post", {
+        event_category: "post",
+        event_label: name
+      });
+      alert("Liked: " + name);
+    }
+
+    function sharePost(name) {
+      gtag("event", "share_post", {
+        event_category: "post",
+        event_label: name
+      });
+      alert("Shared: " + name);
+    }
+
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+
+      gtag("event", "toggle_dark_mode", {
+        event_category: "ui",
+        event_label: document.body.classList.contains("dark") ? "Dark Mode On" : "Dark Mode Off"
+      });
+    }
+
+    // Scroll Tracking
+    window.addEventListener("scroll", function () {
+      gtag("event", "scroll_page", {
+        event_category: "interaction",
+        event_label: "User Scrolled"
+      });
+    });
+  </script>
+
+</body>
+</html>

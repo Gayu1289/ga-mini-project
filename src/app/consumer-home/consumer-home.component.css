@@ -1,0 +1,46 @@
+h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+}
+
+.product {
+  padding: 15px;
+  background: #f2f2ff;
+  border: 1px solid #c5c5ff;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.scroll-box {
+  height: 120px;
+  overflow-y: scroll;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 12px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  border: none;
+  background: #ff6f61;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #e85a4e;
+}
